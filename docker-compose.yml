@@ -1,0 +1,29 @@
+services:
+
+  api:
+    image: 'xavi78/php-fpm-nginx:php84'
+    container_name: 'xrabbitmq-rabbitmq-client'
+    ports:
+      - "80:80"
+    volumes:
+      - .:/var/www:cached
+
+
+  rabbitmq:
+    image: rabbitmq:3.12.9-management-alpine
+    container_name: 'rabbitmq'
+    restart: always
+    ports:
+      - 5672:5672
+      - 15672:15672
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq/
+      - rabbitmq-log:/var/log/rabbitmq
+
+
+
+volumes:
+  rabbitmq-data:
+    driver: local
+  rabbitmq-log:
+    driver: local
