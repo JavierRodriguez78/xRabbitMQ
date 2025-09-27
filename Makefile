@@ -14,3 +14,7 @@ docker-clear-all:
 test:
 	@echo "Execute Testing"
 	docker exec -ti xrabbitmq-rabbitmq-client sh -c "php ./vendor/bin/phpunit --verbose --configuration phpunit.dist.xml"
+
+test-coverage:
+	@echo "Execute Coverage Testing"
+	docker exec -ti xrabbitmq-rabbitmq-client sh -c " XDEBUG_MODE=coverage php ./vendor/bin/phpunit --coverage-html ./reports --configuration phpunit.dist.xml"
